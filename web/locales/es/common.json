@@ -1,7 +1,6 @@
 {
   "language.english": "Inglés",
-  "language.chinese": "Chino simplificado",
-  "language.spanish": "Español",
+  "language.chinese": "中文",
   "common.loading": "Cargando...",
   "common.save": "Guardar",
   "common.cancel": "Cancelar",
@@ -42,5 +41,6 @@
   "For example: I am learning linear algebra. Explain the geometric intuition before introducing formulas, and give hints before complete solutions.": "Por ejemplo: Estoy aprendiendo álgebra lineal. Explica la intuición geométrica antes de presentar las fórmulas y da pistas antes de mostrar las soluciones completas.",
   "Applies to Chat, Solve, Ask Questions, Guided Learning, Reading and standard visualizations. Changes take effect on the next turn.": "Se aplica a Chat, Resolver, Hacer preguntas, Aprendizaje guiado, Lectura y visualizaciones estándar. Los cambios surten efecto en el turno siguiente.",
   "Clear instructions": "Borrar instrucciones",
-  "{{used}} / {{limit}} characters": "{{used}} / {{limit}} caracteres"
+  "{{used}} / {{limit}} characters": "{{used}} / {{limit}} caracteres",
+  "{{count}} resources selected_many": "{{count}} recursos seleccionados"
 }

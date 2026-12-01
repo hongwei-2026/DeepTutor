@@ -2,12 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import i18next from "i18next";
 
 function findSpanishCatalog(): string {
   let dir = __dirname;
   for (let i = 0; i < 8; i++) {
     const candidate = path.join(dir, "locales", "es", "app.json");
-    if (fs.existsSync(candidate)) return candidate;
+    if (fs.existsSync(candidate) && fs.existsSync(path.join(path.dirname(candidate), "common.json"))) return candidate;
     dir = path.dirname(dir);
   }
   throw new Error("could not locate locales/es/app.json");
@@ -91,3 +92,47 @@ test("Spanish UI uses the informal second person consistently", () => {
     );
   }
 });
+
+test('Spanish technical labels keep their domain meaning', () => {
+  assert.equal(catalog['Uncached input'], 'Entrada sin caché')
+  assert.equal(catalog['Cache read'], 'Lectura de caché')
+  assert.equal(catalog['Cache write'], 'Escritura en caché')
+  assert.equal(catalog['Cache hit rate'], 'Tasa de aciertos de caché')
+  assert.equal(catalog['Retry'], 'Reintentar')
+  assert.equal(catalog['Play'], 'Reproducir')
+  assert.equal(catalog['Open'], 'Abrir')
+  assert.equal(catalog['Partners & Agents'], 'Compañeros y agentes')
+  assert.equal(catalog['Partners and groups'], 'Compañeros y grupos')
+  assert.equal(
+    catalog['Mastery-based tutoring with a hard gate'],
+    'Tutoría basada en el dominio con un umbral obligatorio'
+  )
+})
+
+test('Spanish common catalog preserves keys and renders plural counts', async () => {
+  const locales = path.dirname(path.dirname(findSpanishCatalog()))
+  const common = JSON.parse(fs.readFileSync(path.join(locales, 'es/common.json'), 'utf8'))
+  const english = JSON.parse(fs.readFileSync(path.join(locales, 'en/common.json'), 'utf8'))
+  for (const [key, value] of Object.entries(common)) {
+    if (key in catalog) assert.equal(catalog[key], value, `Namespace mismatch: ${key}`)
+  }
+  for (const [key, source] of Object.entries(english)) {
+    assert.equal(typeof common[key], 'string', `Missing common translation: ${key}`)
+    const variables = (text: string) =>
+      [...text.matchAll(/\{\{\s*([^}]+?)\s*\}\}/g)].map(m => m[1]).sort()
+    assert.deepEqual(variables(common[key]), variables(source as string), key)
+  }
+  const instance = i18next.createInstance()
+  await instance.init({
+    lng: 'es',
+    fallbackLng: false,
+    keySeparator: false,
+    resources: { es: { translation: common } },
+  })
+  assert.equal(instance.t('{{count}} resources selected', { count: 1 }), '1 recurso seleccionado')
+  assert.equal(instance.t('{{count}} resources selected', { count: 2 }), '2 recursos seleccionados')
+  assert.equal(
+    instance.t('{{count}} resources selected', { count: 1000000 }),
+    '1000000 recursos seleccionados'
+  )
+})
