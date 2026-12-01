@@ -1572,12 +1572,6 @@
               "type": "string"
             },
             "default": {},
-            "propertyNames": {
-              "enum": [
-                "en",
-                "zh"
-              ]
-            },
             "title": "Description I18N",
             "type": "object"
           },
@@ -1589,12 +1583,6 @@
           "hints": {
             "additionalProperties": {
               "$ref": "#/components/schemas/ToolHintsPayload"
-            },
-            "propertyNames": {
-              "enum": [
-                "en",
-                "zh"
-              ]
             },
             "title": "Hints",
             "type": "object"
@@ -6314,7 +6302,9 @@
               "ja",
               "tr",
               "it",
-              "hu"
+              "hu",
+              "es",
+              "zh-tw"
             ],
             "title": "Language",
             "type": "string"
@@ -13613,7 +13603,9 @@
                   "ja",
                   "tr",
                   "it",
-                  "hu"
+                  "hu",
+                  "es",
+                  "zh-tw"
                 ],
                 "type": "string"
               },

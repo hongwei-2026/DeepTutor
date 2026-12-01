@@ -2,6 +2,7 @@
 export const APP_LANGUAGES = [
   { code: "en", labelKey: "language.english" },
   { code: "zh", labelKey: "language.chinese" },
+  { code: "es", labelKey: "language.spanish" },
   { code: "fr", labelKey: "language.french" },
   { code: "de", labelKey: "language.german" },
   { code: "uk", labelKey: "language.ukrainian" },
@@ -29,6 +30,7 @@ export function normalizeLanguage(value: unknown): AppLanguage {
   if (typeof value !== "string") return "en";
   const code = value.trim().toLowerCase().replaceAll("_", "-");
   const base = code.split("-", 1)[0];
+  if (base === "es" || code === "spanish" || code === "espa\u00f1ol" || code === "espanol") return "es";
   if (base === "zh" || base === "cn" || code === "chinese") return "zh";
   if (base === "fr" || code === "french") return "fr";
   if (base === "de" || code === "german" || code === "deutsch") return "de";

@@ -14783,7 +14783,9 @@ export interface components {
         | "ja"
         | "tr"
         | "it"
-        | "hu";
+        | "hu"
+        | "es"
+        | "zh-tw";
     };
     /** LearnerOverrideRequest */
     readonly LearnerOverrideRequest: {
@@ -18221,6 +18223,8 @@ export interface components {
             | "tr"
             | "it"
             | "hu"
+            | "es"
+            | "zh-tw"
           )
         | null;
       /** Response Language */
